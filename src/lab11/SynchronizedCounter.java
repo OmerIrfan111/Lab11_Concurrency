@@ -79,7 +79,8 @@ public class SynchronizedCounter {
         for (int trial = 1; trial <= 5; trial++) {
             int unsafe = run(new UnsafeCounter());
             int safe = run(new SafeCounter());
-            System.out.printf("Run %d: without synchronization = %3d, with synchronized = %3d%n",
+            System.out.printf(
+                    "Run %d: without synchronization = %3d, with synchronized = %3d%n",
                     trial, unsafe, safe);
         }
     }

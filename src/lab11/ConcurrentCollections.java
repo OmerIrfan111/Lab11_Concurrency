@@ -75,9 +75,11 @@ public class ConcurrentCollections {
         int expected = WRITERS * ITEMS_PER_WRITER;
         int tally = map.values().stream().mapToInt(Integer::intValue).sum();
         System.out.println();
-        System.out.println("CopyOnWriteArrayList size : " + list.size() + " (expected " + expected + ")");
+        System.out.println("CopyOnWriteArrayList size : " + list.size()
+                + " (expected " + expected + ")");
         System.out.println("Unique items in list      : " + list.stream().distinct().count());
-        System.out.println("ConcurrentHashMap total   : " + tally + " (expected " + expected + ")");
+        System.out.println("ConcurrentHashMap total   : " + tally
+                + " (expected " + expected + ")");
         for (int k = 0; k < 5; k++) {
             System.out.println("  key" + k + " = " + map.get("key" + k));
         }
